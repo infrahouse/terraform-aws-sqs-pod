@@ -13,5 +13,12 @@ skip-check:
   # hashes. InfraHouse standard: exact version pins, updated by Renovate in individual, reviewed PRs.
   - CKV_TF_1
 
+  # Skipped by Aleks's decision (2026-12-09, SEC-46 slice 6), until the module's own fix: the .tf change and its
+  # release are separate work.
+  # CKV_AWS_277: aws_vpc_security_group_ingress_rule.icmp allows every ICMP type from 0.0.0.0/0 to the consumer
+  # instances. The coding standard allows only types 0, 3, 8 and 11 from the internet (all types within the VPC);
+  # the fix narrows the rule, which changes the security group, so it needs a release.
+  - CKV_AWS_277
+
 compact: true
 quiet: false
