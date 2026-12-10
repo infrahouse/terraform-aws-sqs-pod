@@ -86,4 +86,10 @@ resource "aws_autoscaling_group" "consumer" {
   depends_on = [
     module.instance-profile
   ]
+  # On destroy, the provider drains the warm pool within the delete timeout (10 minutes by default). A warm pool
+  # instance that is still hibernating can't leave the pool: one stayed in "stopping" for 20 minutes before EC2
+  # stopped it, and the drain timed out. 30 minutes, as in infrahouse/actions-runner/aws, which hibernates too.
+  timeouts {
+    delete = "30m"
+  }
 }
